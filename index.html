@@ -110,7 +110,20 @@ document.querySelectorAll('.section').forEach(s=>s.style.display='none');
 document.getElementById(id).style.display='block';
 }
 
-function savePoints(){
+function savePoints()
+function mathRush() {
+    let a = Math.floor(Math.random()*10);
+    let b = Math.floor(Math.random()*10);
+    let answer = prompt("Solve: " + a + " + " + b);
+
+    if(answer == (a+b)) {
+        alert("Correct! +20 Points");
+        addPoints(20);
+    } else {
+        alert("Wrong Answer 😅");
+    }
+}
+{
 localStorage.setItem("bb_points", points);
 }
 
