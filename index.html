@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainBattle V2</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+text-align:center;
+}
+h1{
+color:#00ffcc;
+text-shadow:0 0 15px #00ffcc;
+}
+button{
+padding:10px 15px;
+margin:5px;
+background:#111;
+color:#00ffcc;
+border:1px solid #00ffcc;
+border-radius:5px;
+}
+button:hover{
+background:#00ffcc;
+color:#000;
+}
+.section{
+display:none;
+padding:10px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+max-width:300px;
+margin:auto;
+}
+.tile{
+background:#222;
+padding:20px;
+border:1px solid #00ffcc;
+}
+input{
+padding:8px;
+margin:5px;
+}
+.premium{
+color:gold;
+}
+</style>
+</head>
+<body>
+
+<h1>🧠 BrainBattle 🔥</h1>
+<div>Points: <span id="points">0</span></div>
+
+<button onclick="show('menu')">🏠 Home</button>
+<button onclick="show('games')">🎮 Games</button>
+<button onclick="show('study')">📚 Study</button>
+<button onclick="show('premium')">💎 Upgrade</button>
+
+<div id="menu" class="section" style="display:block;">
+<h2>Welcome Warrior 😎</h2>
+<p>Play. Learn. Earn Points.</p>
+</div>
+
+<div id="games" class="section">
+<h2>🎮 Games</h2>
+<button onclick="startMath()">Math Speed</button>
+<button onclick="startWord()">Word Game</button>
+<button onclick="startReaction()">Reaction Game</button>
+<button onclick="startMemory()">Memory Game</button>
+<button onclick="startPuzzle()">Puzzle</button>
+<div id="gameArea"></div>
+</div>
+
+<div id="study" class="section">
+<h2>📚 Study Timer</h2>
+<div id="timer">25:00</div>
+<button onclick="startTimer()">Start Study</button>
+</div>
+
+<div id="premium" class="section">
+<h2 class="premium">Upgrade Plans</h2>
+<p>₹100 – Pro Notes</p>
+<button onclick="unlockPro()">Unlock Pro (Demo)</button>
+<p>₹500 – Previous Papers</p>
+<button onclick="unlockUltra()">Unlock Ultra (Demo)</button>
+<div id="premiumStatus"></div>
+</div>
+
+<script>
+
+// LOAD SAVED POINTS
+let points = localStorage.getItem("bb_points") 
+    ? parseInt(localStorage.getItem("bb_points")) 
+    : 0;
+
+document.getElementById("points").innerText = points;
+
+let pro=false;
+let ultra=false;
+
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+function savePoints(){
+localStorage.setItem("bb_points", points);
+}
+
+function addPoints(p){
+points+=p;
+document.getElementById("points").innerText=points;
+savePoints();
+}
+
+// GAMES
+
+function startMath(){
+let a=Math.floor(Math.random()*10);
+let b=Math.floor(Math.random()*10);
+document.getElementById("gameArea").innerHTML=
+a+" + "+b+" = <input id='ans'><button onclick='checkMath("+a+","+b+")'>OK</button>";
+}
+function checkMath(a,b){
+let val=parseInt(document.getElementById("ans").value);
+if(val===a+b){addPoints(15);alert("Correct +15");}
+else alert("Wrong");
+}
+
+function startWord(){
+let word="BRAIN";
+document.getElementById("gameArea").innerHTML=
+"Make word from B R A I N <input id='word'><button onclick='checkWord()'>OK</button>";
+}
+function checkWord(){
+let w=document.getElementById("word").value.toUpperCase();
+if(w==="BRAIN"){addPoints(20);alert("Correct +20");}
+else alert("Try Again");
+}
+
+function startReaction(){
+document.getElementById("gameArea").innerHTML=
+"<button id='reactBtn' onclick='react()'>Wait...</button>";
+setTimeout(()=>{
+document.getElementById("reactBtn").innerText="CLICK!";
+},2000);
+}
+function react(){
+addPoints(10);
+alert("Fast +10");
+}
+
+function startMemory(){
+document.getElementById("gameArea").innerHTML=
+"Remember this: 7392<br><input id='mem'><button onclick='checkMem()'>OK</button>";
+}
+function checkMem(){
+let v=document.getElementById("mem").value;
+if(v==="7392"){addPoints(40);alert("Memory Master +40");}
+else alert("Wrong");
+}
+
+function startPuzzle(){
+let arr=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-0.5);
+let html="<div class='grid'>";
+arr.forEach(n=>{
+html+="<div class='tile'>"+n+"</div>";
+});
+html+="</div><button onclick='addPoints(50)'>Solved</button>";
+document.getElementById("gameArea").innerHTML=html;
+}
+
+// STUDY TIMER
+function startTimer(){
+let time=1500;
+let interval=setInterval(()=>{
+let min=Math.floor(time/60);
+let sec=time%60;
+document.getElementById("timer").innerText=
+(min<10?"0":"")+min+":"+(sec<10?"0":"")+sec;
+time--;
+if(time<0){
+clearInterval(interval);
+addPoints(30);
+alert("Study Complete +30");
+}
+},1000);
+}
+
+// PREMIUM
+function unlockPro(){
+pro=true;
+document.getElementById("premiumStatus").innerHTML="Pro Unlocked ⭐";
+}
+function unlockUltra(){
+ultra=true;
+document.getElementById("premiumStatus").innerHTML="Ultra Unlocked 👑";
+}
+
+</script>
+
+</body>
+</html>
