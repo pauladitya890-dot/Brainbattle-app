@@ -147,6 +147,20 @@ if(val===a+b){addPoints(15);alert("Correct +15");}
 else alert("Wrong");
 }
 
+    function wordScramble() {
+    let words = ["brain", "battle", "focus", "winner"];
+    let word = words[Math.floor(Math.random()*words.length)];
+    let scrambled = word.split('').sort(()=>0.5 - Math.random()).join('');
+    
+    let answer = prompt("Unscramble this word: " + scrambled);
+
+    if(answer == word) {
+        alert("Correct! +15 Points");
+        addPoints(15);
+    } else {
+        alert("Wrong 😢 The word was " + word);
+    }
+    }
 function startWord(){
 let word="BRAIN";
 document.getElementById("gameArea").innerHTML=
